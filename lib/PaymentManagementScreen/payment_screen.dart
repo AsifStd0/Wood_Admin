@@ -1,4 +1,4 @@
-import 'package:admin_wood_service/admin_model.dart';
+import 'package:admin_wood_service/model/admin_model.dart';
 import 'package:flutter/material.dart';
 
 class PaymentManagementScreen extends StatefulWidget {
@@ -366,719 +366,213 @@ class _PaymentManagementScreenState extends State<PaymentManagementScreen> {
               ],
             ),
           )
-        : SingleChildScrollView(
-            child: DataTable(
-              columnSpacing: _getResponsiveSize(context, 20),
-              dataRowMinHeight: _getResponsiveSize(context, 60),
-              columns: [
-                DataColumn(
-                  label: Text(
-                    'Transaction ID',
-                    style: TextStyle(
-                      fontSize: _getFontSize(context, 12),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                DataColumn(
-                  label: Text(
-                    'User',
-                    style: TextStyle(
-                      fontSize: _getFontSize(context, 12),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                DataColumn(
-                  label: Text(
-                    'Amount',
-                    style: TextStyle(
-                      fontSize: _getFontSize(context, 12),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  numeric: true,
-                ),
-                DataColumn(
-                  label: Text(
-                    'Method',
-                    style: TextStyle(
-                      fontSize: _getFontSize(context, 12),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                DataColumn(
-                  label: Text(
-                    'Status',
-                    style: TextStyle(
-                      fontSize: _getFontSize(context, 12),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                DataColumn(
-                  label: Text(
-                    'Date',
-                    style: TextStyle(
-                      fontSize: _getFontSize(context, 12),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ],
-              rows: displayPayments
-                  .map(
-                    (payment) => DataRow(
-                      cells: [
-                        DataCell(
-                          Text(
-                            payment.transactionId,
-                            style: TextStyle(
-                              fontSize: _getFontSize(context, 12),
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        DataCell(
-                          Text(
-                            payment.userName,
-                            style: TextStyle(
-                              fontSize: _getFontSize(context, 12),
-                            ),
-                          ),
-                        ),
-                        DataCell(
-                          Text(
-                            '\$${payment.amount.toStringAsFixed(2)}',
-                            style: TextStyle(
-                              fontSize: _getFontSize(context, 12),
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        DataCell(
-                          Text(
-                            payment.paymentMethod,
-                            style: TextStyle(
-                              fontSize: _getFontSize(context, 12),
-                            ),
-                          ),
-                        ),
-                        DataCell(
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: _getResponsiveSize(context, 8),
-                              vertical: _getResponsiveSize(context, 4),
-                            ),
-                            decoration: BoxDecoration(
-                              color: _getStatusColor(
-                                payment.status,
-                              ).withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(
-                                _getResponsiveSize(context, 4),
-                              ),
-                            ),
+        : Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(
+                _getResponsiveSize(context, 12),
+              ),
+            ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                    child: DataTable(
+                      columnSpacing: _getResponsiveSize(context, 20),
+                      dataRowMinHeight: _getResponsiveSize(
+                        context,
+                        60,
+                      ), // Make sure this is reasonable
+                      dataRowMaxHeight: _getResponsiveSize(
+                        context,
+                        80,
+                      ), // Add max height
+                      headingRowHeight: _getResponsiveSize(context, 50),
+                      columns: [
+                        DataColumn(
+                          label: Container(
+                            constraints: BoxConstraints(minWidth: 120),
                             child: Text(
-                              payment.status.toUpperCase(),
+                              'Transaction ID',
                               style: TextStyle(
-                                color: _getStatusColor(payment.status),
-                                fontSize: _getFontSize(context, 10),
-                                fontWeight: FontWeight.w500,
+                                fontSize: _getFontSize(context, 12),
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
                           ),
                         ),
-                        DataCell(
-                          Text(
-                            '${payment.paymentDate.day}/${payment.paymentDate.month}/${payment.paymentDate.year}',
-                            style: TextStyle(
-                              fontSize: _getFontSize(context, 12),
+                        DataColumn(
+                          label: Container(
+                            constraints: BoxConstraints(minWidth: 100),
+                            child: Text(
+                              'User',
+                              style: TextStyle(
+                                fontSize: _getFontSize(context, 12),
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                        DataColumn(
+                          label: Container(
+                            constraints: BoxConstraints(minWidth: 80),
+                            child: Text(
+                              'Amount',
+                              style: TextStyle(
+                                fontSize: _getFontSize(context, 12),
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                          numeric: true,
+                        ),
+                        DataColumn(
+                          label: Container(
+                            constraints: BoxConstraints(minWidth: 100),
+                            child: Text(
+                              'Method',
+                              style: TextStyle(
+                                fontSize: _getFontSize(context, 12),
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                        DataColumn(
+                          label: Container(
+                            constraints: BoxConstraints(minWidth: 100),
+                            child: Text(
+                              'Status',
+                              style: TextStyle(
+                                fontSize: _getFontSize(context, 12),
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                        DataColumn(
+                          label: Container(
+                            constraints: BoxConstraints(minWidth: 100),
+                            child: Text(
+                              'Date',
+                              style: TextStyle(
+                                fontSize: _getFontSize(context, 12),
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
                       ],
+                      rows: displayPayments
+                          .map(
+                            (payment) => DataRow(
+                              cells: [
+                                DataCell(
+                                  Container(
+                                    constraints: BoxConstraints(minWidth: 120),
+                                    child: Text(
+                                      payment.transactionId,
+                                      style: TextStyle(
+                                        fontSize: _getFontSize(context, 12),
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ),
+                                DataCell(
+                                  Container(
+                                    constraints: BoxConstraints(minWidth: 100),
+                                    child: Text(
+                                      payment.userName,
+                                      style: TextStyle(
+                                        fontSize: _getFontSize(context, 12),
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ),
+                                DataCell(
+                                  Container(
+                                    constraints: BoxConstraints(minWidth: 80),
+                                    child: Text(
+                                      '\$${payment.amount.toStringAsFixed(2)}',
+                                      style: TextStyle(
+                                        fontSize: _getFontSize(context, 12),
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                DataCell(
+                                  Container(
+                                    constraints: BoxConstraints(minWidth: 100),
+                                    child: Text(
+                                      payment.paymentMethod,
+                                      style: TextStyle(
+                                        fontSize: _getFontSize(context, 12),
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ),
+                                DataCell(
+                                  Container(
+                                    constraints: BoxConstraints(minWidth: 100),
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: _getResponsiveSize(
+                                          context,
+                                          8,
+                                        ),
+                                        vertical: _getResponsiveSize(
+                                          context,
+                                          4,
+                                        ),
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: _getStatusColor(
+                                          payment.status,
+                                        ).withOpacity(0.1),
+                                        borderRadius: BorderRadius.circular(
+                                          _getResponsiveSize(context, 4),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        payment.status.toUpperCase(),
+                                        style: TextStyle(
+                                          color: _getStatusColor(
+                                            payment.status,
+                                          ),
+                                          fontSize: _getFontSize(context, 10),
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                DataCell(
+                                  Container(
+                                    constraints: BoxConstraints(minWidth: 100),
+                                    child: Text(
+                                      '${payment.paymentDate.day}/${payment.paymentDate.month}/${payment.paymentDate.year}',
+                                      style: TextStyle(
+                                        fontSize: _getFontSize(context, 12),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                          .toList(),
                     ),
-                  )
-                  .toList(),
+                  ),
+                );
+              },
             ),
           );
   }
 }
-// class PaymentManagementScreen extends StatefulWidget {
-//   @override
-//   _PaymentManagementScreenState createState() =>
-//       _PaymentManagementScreenState();
-// }
-
-// class _PaymentManagementScreenState extends State<PaymentManagementScreen> {
-//   List<Payment> payments = [
-//     Payment(
-//       id: 'PAY-001',
-//       orderId: 'ORD-001',
-//       userId: '1',
-//       userName: 'John Smith',
-//       amount: 1200.0,
-//       paymentMethod: 'Credit Card',
-//       status: 'success',
-//       paymentDate: DateTime(2024, 3, 10),
-//       transactionId: 'TXN-123456',
-//     ),
-//     Payment(
-//       id: 'PAY-002',
-//       orderId: 'ORD-002',
-//       userId: '3',
-//       userName: 'Mike Wilson',
-//       amount: 425.0,
-//       paymentMethod: 'PayPal',
-//       status: 'success',
-//       paymentDate: DateTime(2024, 3, 12),
-//       transactionId: 'TXN-123457',
-//     ),
-//     Payment(
-//       id: 'PAY-003',
-//       orderId: 'ORD-003',
-//       userId: '5',
-//       userName: 'Robert Brown',
-//       amount: 520.0,
-//       paymentMethod: 'Bank Transfer',
-//       status: 'success',
-//       paymentDate: DateTime(2024, 3, 14),
-//       transactionId: 'TXN-123458',
-//     ),
-//     Payment(
-//       id: 'PAY-004',
-//       orderId: 'ORD-004',
-//       userId: '7',
-//       userName: 'David Miller',
-//       amount: 600.0,
-//       paymentMethod: 'Credit Card',
-//       status: 'pending',
-//       paymentDate: DateTime(2024, 3, 15),
-//       transactionId: 'TXN-123459',
-//     ),
-//     Payment(
-//       id: 'PAY-005',
-//       orderId: 'ORD-005',
-//       userId: '9',
-//       userName: 'Christopher Lee',
-//       amount: 350.0,
-//       paymentMethod: 'PayPal',
-//       status: 'failed',
-//       paymentDate: DateTime(2024, 3, 16),
-//       transactionId: 'TXN-123460',
-//     ),
-//   ];
-
-//   String filter = 'All';
-//   String searchQuery = '';
-
-//   List<Payment> get filteredPayments {
-//     var filtered = payments;
-
-//     if (searchQuery.isNotEmpty) {
-//       filtered = filtered
-//           .where(
-//             (payment) =>
-//                 payment.transactionId.toLowerCase().contains(
-//                   searchQuery.toLowerCase(),
-//                 ) ||
-//                 payment.userName.toLowerCase().contains(
-//                   searchQuery.toLowerCase(),
-//                 ) ||
-//                 payment.orderId.toLowerCase().contains(
-//                   searchQuery.toLowerCase(),
-//                 ),
-//           )
-//           .toList();
-//     }
-
-//     if (filter != 'All') {
-//       filtered = filtered
-//           .where((payment) => payment.status == filter.toLowerCase())
-//           .toList();
-//     }
-
-//     return filtered;
-//   }
-
-//   Color _getStatusColor(String status) {
-//     switch (status) {
-//       case 'success':
-//         return Colors.green;
-//       case 'pending':
-//         return Colors.orange;
-//       case 'failed':
-//         return Colors.red;
-//       case 'refunded':
-//         return Colors.blue;
-//       default:
-//         return Colors.grey;
-//     }
-//   }
-
-//   IconData _getStatusIcon(String status) {
-//     switch (status) {
-//       case 'success':
-//         return Icons.check_circle;
-//       case 'pending':
-//         return Icons.pending;
-//       case 'failed':
-//         return Icons.error;
-//       case 'refunded':
-//         return Icons.refresh;
-//       default:
-//         return Icons.help;
-//     }
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//       padding: EdgeInsets.all(20.dp),
-//       color: Colors.grey[50],
-//       child: Column(
-//         crossAxisAlignment: CrossAxisAlignment.start,
-//         children: [
-//           // Header
-//           Row(
-//             children: [
-//               Text(
-//                 'Payment Management',
-//                 style: TextStyle(fontSize: 22.sp, fontWeight: FontWeight.bold),
-//               ),
-//               const Spacer(),
-//               ElevatedButton.icon(
-//                 onPressed: () {},
-//                 icon: Icon(Icons.download, size: 18.sp),
-//                 label: Text('Export', style: TextStyle(fontSize: 14.sp)),
-//                 style: ElevatedButton.styleFrom(
-//                   padding: EdgeInsets.symmetric(
-//                     horizontal: 20.dp,
-//                     vertical: 12.dp,
-//                   ),
-//                 ),
-//               ),
-//             ],
-//           ),
-//           SizedBox(height: 20.dp),
-
-//           // Statistics
-//           _buildStatisticsCards(),
-//           SizedBox(height: 20.dp),
-
-//           // Filters
-//           _buildFiltersRow(),
-//           SizedBox(height: 20.dp),
-
-//           // Payments Table
-//           Expanded(
-//             child: Container(
-//               decoration: BoxDecoration(
-//                 color: Colors.white,
-//                 borderRadius: BorderRadius.circular(12.dp),
-//                 boxShadow: [
-//                   BoxShadow(
-//                     color: Colors.black.withOpacity(0.05),
-//                     blurRadius: 10,
-//                     offset: const Offset(0, 4),
-//                   ),
-//                 ],
-//               ),
-//               child: _buildPaymentsTable(),
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-
-//   Widget _buildStatisticsCards() {
-//     final totalPayments = payments.length;
-//     final successfulPayments = payments
-//         .where((p) => p.status == 'success')
-//         .length;
-//     final pendingPayments = payments.where((p) => p.status == 'pending').length;
-//     final totalRevenue = payments
-//         .where((p) => p.status == 'success')
-//         .fold(0.0, (sum, payment) => sum + payment.amount);
-
-//     return Row(
-//       children: [
-//         _buildStatCard(
-//           'Total Payments',
-//           totalPayments.toString(),
-//           Icons.payment,
-//           Colors.blue,
-//         ),
-//         SizedBox(width: 12.dp),
-//         _buildStatCard(
-//           'Successful',
-//           successfulPayments.toString(),
-//           Icons.check_circle,
-//           Colors.green,
-//         ),
-//         SizedBox(width: 12.dp),
-//         _buildStatCard(
-//           'Pending',
-//           pendingPayments.toString(),
-//           Icons.pending,
-//           Colors.orange,
-//         ),
-//         SizedBox(width: 12.dp),
-//         _buildStatCard(
-//           'Revenue',
-//           '\$${totalRevenue.toStringAsFixed(0)}',
-//           Icons.attach_money,
-//           Colors.purple,
-//         ),
-//       ],
-//     );
-//   }
-
-//   Widget _buildStatCard(
-//     String title,
-//     String value,
-//     IconData icon,
-//     Color color,
-//   ) {
-//     return Expanded(
-//       child: Container(
-//         padding: EdgeInsets.all(16.dp),
-//         decoration: BoxDecoration(
-//           color: Colors.white,
-//           borderRadius: BorderRadius.circular(12.dp),
-//           boxShadow: [
-//             BoxShadow(
-//               color: Colors.black.withOpacity(0.05),
-//               blurRadius: 8,
-//               offset: const Offset(0, 2),
-//             ),
-//           ],
-//         ),
-//         child: Row(
-//           children: [
-//             Container(
-//               padding: EdgeInsets.all(10.dp),
-//               decoration: BoxDecoration(
-//                 color: color.withOpacity(0.1),
-//                 shape: BoxShape.circle,
-//               ),
-//               child: Icon(icon, color: color, size: 20.sp),
-//             ),
-//             SizedBox(width: 12.dp),
-//             Expanded(
-//               child: Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 children: [
-//                   Text(
-//                     title,
-//                     style: TextStyle(fontSize: 12.sp, color: Colors.grey[600]),
-//                   ),
-//                   SizedBox(height: 4.dp),
-//                   Text(
-//                     value,
-//                     style: TextStyle(
-//                       fontSize: 18.sp,
-//                       fontWeight: FontWeight.bold,
-//                     ),
-//                   ),
-//                 ],
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-
-//   Widget _buildFiltersRow() {
-//     return Container(
-//       padding: EdgeInsets.all(16.dp),
-//       decoration: BoxDecoration(
-//         color: Colors.white,
-//         borderRadius: BorderRadius.circular(12.dp),
-//       ),
-//       child: Row(
-//         children: [
-//           // Search
-//           Expanded(
-//             child: Container(
-//               height: 40.dp,
-//               padding: EdgeInsets.symmetric(horizontal: 16.dp),
-//               decoration: BoxDecoration(
-//                 color: Colors.grey[50],
-//                 borderRadius: BorderRadius.circular(8.dp),
-//                 border: Border.all(color: Colors.grey[300]!),
-//               ),
-//               child: Row(
-//                 children: [
-//                   Icon(Icons.search, color: Colors.grey, size: 18.sp),
-//                   SizedBox(width: 8.dp),
-//                   Expanded(
-//                     child: TextField(
-//                       onChanged: (value) => setState(() => searchQuery = value),
-//                       decoration: InputDecoration(
-//                         hintText: 'Search payments...',
-//                         hintStyle: TextStyle(fontSize: 14.sp),
-//                         border: InputBorder.none,
-//                       ),
-//                       style: TextStyle(fontSize: 14.sp),
-//                     ),
-//                   ),
-//                 ],
-//               ),
-//             ),
-//           ),
-//           SizedBox(width: 16.dp),
-
-//           // Filter Chips
-//           Wrap(
-//             spacing: 8.dp,
-//             children: ['All', 'Success', 'Pending', 'Failed', 'Refunded']
-//                 .map(
-//                   (type) => FilterChip(
-//                     label: Text(type, style: TextStyle(fontSize: 12.sp)),
-//                     selected: filter == type,
-//                     onSelected: (selected) => setState(() => filter = type),
-//                   ),
-//                 )
-//                 .toList(),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-
-//   Widget _buildPaymentsTable() {
-//     final displayPayments = filteredPayments;
-
-//     return displayPayments.isEmpty
-//         ? Center(
-//             child: Column(
-//               mainAxisAlignment: MainAxisAlignment.center,
-//               children: [
-//                 Icon(
-//                   Icons.payment_outlined,
-//                   size: 50.sp,
-//                   color: Colors.grey[300],
-//                 ),
-//                 SizedBox(height: 16.dp),
-//                 Text(
-//                   'No payments found',
-//                   style: TextStyle(fontSize: 16.sp, color: Colors.grey),
-//                 ),
-//               ],
-//             ),
-//           )
-//         : SingleChildScrollView(
-//             child: DataTable(
-//               columnSpacing: 20.dp,
-//               dataRowMinHeight: 60.dp,
-//               columns: [
-//                 DataColumn(
-//                   label: Text(
-//                     'Transaction ID',
-//                     style: TextStyle(
-//                       fontSize: 12.sp,
-//                       fontWeight: FontWeight.bold,
-//                     ),
-//                   ),
-//                 ),
-//                 DataColumn(
-//                   label: Text(
-//                     'Order ID',
-//                     style: TextStyle(
-//                       fontSize: 12.sp,
-//                       fontWeight: FontWeight.bold,
-//                     ),
-//                   ),
-//                 ),
-//                 DataColumn(
-//                   label: Text(
-//                     'User',
-//                     style: TextStyle(
-//                       fontSize: 12.sp,
-//                       fontWeight: FontWeight.bold,
-//                     ),
-//                   ),
-//                 ),
-//                 DataColumn(
-//                   label: Text(
-//                     'Amount',
-//                     style: TextStyle(
-//                       fontSize: 12.sp,
-//                       fontWeight: FontWeight.bold,
-//                     ),
-//                   ),
-//                   numeric: true,
-//                 ),
-//                 DataColumn(
-//                   label: Text(
-//                     'Method',
-//                     style: TextStyle(
-//                       fontSize: 12.sp,
-//                       fontWeight: FontWeight.bold,
-//                     ),
-//                   ),
-//                 ),
-//                 DataColumn(
-//                   label: Text(
-//                     'Status',
-//                     style: TextStyle(
-//                       fontSize: 12.sp,
-//                       fontWeight: FontWeight.bold,
-//                     ),
-//                   ),
-//                 ),
-//                 DataColumn(
-//                   label: Text(
-//                     'Date',
-//                     style: TextStyle(
-//                       fontSize: 12.sp,
-//                       fontWeight: FontWeight.bold,
-//                     ),
-//                   ),
-//                 ),
-//                 DataColumn(
-//                   label: Text(
-//                     'Actions',
-//                     style: TextStyle(
-//                       fontSize: 12.sp,
-//                       fontWeight: FontWeight.bold,
-//                     ),
-//                   ),
-//                 ),
-//               ],
-//               rows: displayPayments
-//                   .map(
-//                     (payment) => DataRow(
-//                       cells: [
-//                         DataCell(
-//                           Text(
-//                             payment.transactionId,
-//                             style: TextStyle(
-//                               fontSize: 12.sp,
-//                               fontWeight: FontWeight.w500,
-//                             ),
-//                           ),
-//                         ),
-//                         DataCell(
-//                           Text(
-//                             payment.orderId,
-//                             style: TextStyle(fontSize: 12.sp),
-//                           ),
-//                         ),
-//                         DataCell(
-//                           Text(
-//                             payment.userName,
-//                             style: TextStyle(fontSize: 12.sp),
-//                           ),
-//                         ),
-//                         DataCell(
-//                           Text(
-//                             '\$${payment.amount.toStringAsFixed(2)}',
-//                             style: TextStyle(
-//                               fontSize: 12.sp,
-//                               fontWeight: FontWeight.w500,
-//                             ),
-//                           ),
-//                         ),
-//                         DataCell(
-//                           Container(
-//                             padding: EdgeInsets.symmetric(
-//                               horizontal: 8.dp,
-//                               vertical: 4.dp,
-//                             ),
-//                             decoration: BoxDecoration(
-//                               color: Colors.blue.withOpacity(0.1),
-//                               borderRadius: BorderRadius.circular(4.dp),
-//                             ),
-//                             child: Text(
-//                               payment.paymentMethod,
-//                               style: TextStyle(
-//                                 color: Colors.blue,
-//                                 fontSize: 10.sp,
-//                                 fontWeight: FontWeight.w500,
-//                               ),
-//                             ),
-//                           ),
-//                         ),
-//                         DataCell(
-//                           Row(
-//                             children: [
-//                               Icon(
-//                                 _getStatusIcon(payment.status),
-//                                 size: 16.sp,
-//                                 color: _getStatusColor(payment.status),
-//                               ),
-//                               SizedBox(width: 6.dp),
-//                               Container(
-//                                 padding: EdgeInsets.symmetric(
-//                                   horizontal: 8.dp,
-//                                   vertical: 4.dp,
-//                                 ),
-//                                 decoration: BoxDecoration(
-//                                   color: _getStatusColor(
-//                                     payment.status,
-//                                   ).withOpacity(0.1),
-//                                   borderRadius: BorderRadius.circular(4.dp),
-//                                 ),
-//                                 child: Text(
-//                                   payment.status.toUpperCase(),
-//                                   style: TextStyle(
-//                                     color: _getStatusColor(payment.status),
-//                                     fontSize: 10.sp,
-//                                     fontWeight: FontWeight.w500,
-//                                   ),
-//                                 ),
-//                               ),
-//                             ],
-//                           ),
-//                         ),
-//                         DataCell(
-//                           Text(
-//                             '${payment.paymentDate.day}/${payment.paymentDate.month}/${payment.paymentDate.year}',
-//                             style: TextStyle(fontSize: 12.sp),
-//                           ),
-//                         ),
-//                         DataCell(
-//                           Row(
-//                             children: [
-//                               IconButton(
-//                                 icon: Icon(
-//                                   Icons.visibility,
-//                                   size: 16.sp,
-//                                   color: Colors.blue,
-//                                 ),
-//                                 onPressed: () {},
-//                               ),
-//                               if (payment.status == 'pending')
-//                                 IconButton(
-//                                   icon: Icon(
-//                                     Icons.check,
-//                                     size: 16.sp,
-//                                     color: Colors.green,
-//                                   ),
-//                                   onPressed: () {},
-//                                 ),
-//                               if (payment.status == 'success')
-//                                 IconButton(
-//                                   icon: Icon(
-//                                     Icons.refresh,
-//                                     size: 16.sp,
-//                                     color: Colors.orange,
-//                                   ),
-//                                   onPressed: () {},
-//                                 ),
-//                             ],
-//                           ),
-//                         ),
-//                       ],
-//                     ),
-//                   )
-//                   .toList(),
-//             ),
-//           );
-//   }
-// }

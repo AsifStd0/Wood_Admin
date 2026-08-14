@@ -1,0 +1,6 @@
+{
+    "dart.flutterRunAdditionalArgs": [],
+    "flutter.additionalArgs": [],
+    "dart.debugExternalLibraries": true,
+    "dart.debugSdkLibraries": false
+}

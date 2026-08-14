@@ -6,19 +6,17 @@ class AdminSettingsScreen extends StatefulWidget {
 }
 
 class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
-  bool _notificationsEnabled = true;
-  bool _emailAlerts = true;
-  bool _smsAlerts = false;
   double _commissionRate = 15.0;
   String _selectedCurrency = 'USD';
-  String _selectedLanguage = 'English';
+  String _adminEmail = 'admin@woodservice.com';
+  String _supportEmail = 'support@woodservice.com';
 
   // Responsive helper methods
   double _getResponsiveSize(BuildContext context, double size) {
     final width = MediaQuery.of(context).size.width;
-    if (width > 1200) return size * 1.2; // Large screens
-    if (width > 800) return size; // Medium screens
-    return size * 0.9; // Small screens
+    if (width > 1200) return size * 1.2;
+    if (width > 800) return size;
+    return size * 0.9;
   }
 
   double _getFontSize(BuildContext context, double size) {
@@ -30,25 +28,40 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isLargeScreen = screenWidth > 1200;
-    final isMediumScreen = screenWidth > 800;
-
     return Container(
-      padding: EdgeInsets.all(_getResponsiveSize(context, 20)),
+      padding: EdgeInsets.all(_getResponsiveSize(context, 24)),
       color: Colors.grey[50],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header
+          // Header with icon
+          Row(
+            children: [
+              Icon(
+                Icons.settings,
+                color: Colors.blue,
+                size: _getFontSize(context, 28),
+              ),
+              SizedBox(width: _getResponsiveSize(context, 12)),
+              Text(
+                'Admin Settings',
+                style: TextStyle(
+                  fontSize: _getFontSize(context, 24),
+                  fontWeight: FontWeight.bold,
+                  color: Colors.blue[800],
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: _getResponsiveSize(context, 8)),
           Text(
-            'Admin Settings',
+            'Manage your platform configuration',
             style: TextStyle(
-              fontSize: _getFontSize(context, 22),
-              fontWeight: FontWeight.bold,
+              fontSize: _getFontSize(context, 14),
+              color: Colors.grey[600],
             ),
           ),
-          SizedBox(height: _getResponsiveSize(context, 20)),
+          SizedBox(height: _getResponsiveSize(context, 24)),
 
           // Settings Content
           Expanded(
@@ -74,6 +87,30 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
                       ),
                       _buildSettingItem(
                         context,
+                        'Admin Email',
+                        _adminEmail,
+                        Icons.email,
+                        onTap: () => _showEditDialog(
+                          context,
+                          'Admin Email',
+                          _adminEmail,
+                          (value) => setState(() => _adminEmail = value),
+                        ),
+                      ),
+                      _buildSettingItem(
+                        context,
+                        'Support Email',
+                        _supportEmail,
+                        Icons.support_agent,
+                        onTap: () => _showEditDialog(
+                          context,
+                          'Support Email',
+                          _supportEmail,
+                          (value) => setState(() => _supportEmail = value),
+                        ),
+                      ),
+                      _buildSettingItem(
+                        context,
                         'Commission Rate',
                         '${_commissionRate.toStringAsFixed(1)}%',
                         Icons.percent,
@@ -88,115 +125,34 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
                       ),
                       _buildSettingItem(
                         context,
-                        'Language',
-                        _selectedLanguage,
-                        Icons.language,
-                        onTap: () => _showLanguageDialog(context),
+                        'Change Password',
+                        'Last changed 30 days ago',
+                        Icons.lock,
+                        onTap: () => _showPasswordDialog(context),
                       ),
                     ],
                   ),
-                  SizedBox(height: _getResponsiveSize(context, 24)),
-
-                  // Notification Settings
-                  _buildSettingsSection(
-                    context,
-                    'Notifications',
-                    Icons.notifications,
-                    [
-                      _buildSwitchSetting(
-                        context,
-                        'Push Notifications',
-                        'Receive push notifications for important events',
-                        _notificationsEnabled,
-                        (value) =>
-                            setState(() => _notificationsEnabled = value),
-                      ),
-                      _buildSwitchSetting(
-                        context,
-                        'Email Alerts',
-                        'Receive email notifications for admin activities',
-                        _emailAlerts,
-                        (value) => setState(() => _emailAlerts = value),
-                      ),
-                      _buildSwitchSetting(
-                        context,
-                        'SMS Alerts',
-                        'Receive SMS notifications for critical issues',
-                        _smsAlerts,
-                        (value) => setState(() => _smsAlerts = value),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: _getResponsiveSize(context, 24)),
-
-                  // Security Settings
-                  _buildSettingsSection(context, 'Security', Icons.security, [
-                    _buildSettingItem(
-                      context,
-                      'Change Password',
-                      'Last changed 30 days ago',
-                      Icons.lock,
-                      onTap: () => _showPasswordDialog(context),
-                    ),
-                    _buildSettingItem(
-                      context,
-                      'Two-Factor Authentication',
-                      'Disabled',
-                      Icons.phone_android,
-                      onTap: () => _show2FADialog(context),
-                    ),
-                    _buildSettingItem(
-                      context,
-                      'Session Timeout',
-                      '30 minutes',
-                      Icons.timer,
-                      onTap: () => _showTimeoutDialog(context),
-                    ),
-                  ]),
-                  SizedBox(height: _getResponsiveSize(context, 24)),
-
-                  // System Settings
-                  _buildSettingsSection(context, 'System', Icons.build, [
-                    _buildSettingItem(
-                      context,
-                      'Backup & Restore',
-                      'Last backup: Today, 02:00 AM',
-                      Icons.backup,
-                      onTap: () {},
-                    ),
-                    _buildSettingItem(
-                      context,
-                      'Clear Cache',
-                      'Current cache: 245 MB',
-                      Icons.cleaning_services,
-                      onTap: () => _clearCache(context),
-                    ),
-                    _buildSettingItem(
-                      context,
-                      'System Logs',
-                      'View system activity and error logs',
-                      Icons.assignment,
-                      onTap: () {},
-                    ),
-                  ]),
-                  SizedBox(height: _getResponsiveSize(context, 40)),
+                  SizedBox(height: _getResponsiveSize(context, 32)),
 
                   // Save Button
-                  SizedBox(
+                  Container(
                     width: double.infinity,
+                    height: _getResponsiveSize(context, 54),
                     child: ElevatedButton(
                       onPressed: () => _saveSettings(context),
                       style: ElevatedButton.styleFrom(
-                        padding: EdgeInsets.symmetric(
-                          vertical: _getResponsiveSize(context, 16),
-                        ),
                         backgroundColor: Colors.blue,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        elevation: 2,
                       ),
                       child: Text(
                         'Save Settings',
                         style: TextStyle(
                           fontSize: _getFontSize(context, 16),
                           fontWeight: FontWeight.w600,
+                          color: Colors.white,
                         ),
                       ),
                     ),
@@ -219,12 +175,12 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(_getResponsiveSize(context, 12)),
+        borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -233,19 +189,38 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
         children: [
           // Section Header
           Container(
-            padding: EdgeInsets.all(_getResponsiveSize(context, 16)),
+            padding: EdgeInsets.all(_getResponsiveSize(context, 20)),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: Colors.grey[200]!)),
+              color: Colors.blue.withOpacity(0.05),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(16),
+                topRight: Radius.circular(16),
+              ),
+              border: Border(
+                bottom: BorderSide(color: Colors.blue.withOpacity(0.1)),
+              ),
             ),
             child: Row(
               children: [
-                Icon(icon, color: Colors.blue, size: _getFontSize(context, 20)),
+                Container(
+                  padding: EdgeInsets.all(_getResponsiveSize(context, 10)),
+                  decoration: BoxDecoration(
+                    color: Colors.blue.withOpacity(0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    icon,
+                    color: Colors.blue,
+                    size: _getFontSize(context, 22),
+                  ),
+                ),
                 SizedBox(width: _getResponsiveSize(context, 12)),
                 Text(
                   title,
                   style: TextStyle(
                     fontSize: _getFontSize(context, 18),
                     fontWeight: FontWeight.bold,
+                    color: Colors.blue[800],
                   ),
                 ),
               ],
@@ -266,76 +241,51 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
     IconData icon, {
     VoidCallback? onTap,
   }) {
-    return ListTile(
-      leading: Container(
-        padding: EdgeInsets.all(_getResponsiveSize(context, 8)),
-        decoration: BoxDecoration(
-          color: Colors.blue.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(_getResponsiveSize(context, 8)),
-        ),
-        child: Icon(icon, color: Colors.blue, size: _getFontSize(context, 18)),
+    return Container(
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: Colors.grey[100]!)),
       ),
-      title: Text(
-        title,
-        style: TextStyle(
-          fontSize: _getFontSize(context, 14),
-          fontWeight: FontWeight.w500,
+      child: ListTile(
+        leading: Container(
+          padding: EdgeInsets.all(_getResponsiveSize(context, 10)),
+          decoration: BoxDecoration(
+            color: Colors.blue.withOpacity(0.08),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Icon(
+            icon,
+            color: Colors.blue,
+            size: _getFontSize(context, 20),
+          ),
         ),
-      ),
-      subtitle: Text(
-        subtitle,
-        style: TextStyle(
-          fontSize: _getFontSize(context, 12),
-          color: Colors.grey[600],
+        title: Text(
+          title,
+          style: TextStyle(
+            fontSize: _getFontSize(context, 15),
+            fontWeight: FontWeight.w500,
+          ),
         ),
-      ),
-      trailing: Icon(
-        Icons.arrow_forward_ios,
-        size: _getFontSize(context, 16),
-        color: Colors.grey,
-      ),
-      onTap: onTap,
-    );
-  }
-
-  Widget _buildSwitchSetting(
-    BuildContext context,
-    String title,
-    String subtitle,
-    bool value,
-    Function(bool) onChanged,
-  ) {
-    return ListTile(
-      leading: Container(
-        padding: EdgeInsets.all(_getResponsiveSize(context, 8)),
-        decoration: BoxDecoration(
-          color: Colors.green.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(_getResponsiveSize(context, 8)),
+        subtitle: Text(
+          subtitle,
+          style: TextStyle(
+            fontSize: _getFontSize(context, 13),
+            color: Colors.blue[600],
+            fontWeight: FontWeight.w500,
+          ),
         ),
-        child: Icon(
-          Icons.notifications,
-          color: Colors.green,
-          size: _getFontSize(context, 18),
+        trailing: Container(
+          padding: EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: Colors.blue.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(
+            Icons.edit,
+            size: _getFontSize(context, 16),
+            color: Colors.blue,
+          ),
         ),
-      ),
-      title: Text(
-        title,
-        style: TextStyle(
-          fontSize: _getFontSize(context, 14),
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-      subtitle: Text(
-        subtitle,
-        style: TextStyle(
-          fontSize: _getFontSize(context, 12),
-          color: Colors.grey[600],
-        ),
-      ),
-      trailing: Switch(
-        value: value,
-        onChanged: onChanged,
-        activeColor: Colors.green,
+        onTap: onTap,
       ),
     );
   }
@@ -343,8 +293,9 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
   void _showEditDialog(
     BuildContext context,
     String title,
-    String currentValue,
-  ) {
+    String currentValue, [
+    Function(String)? onSave,
+  ]) {
     TextEditingController controller = TextEditingController(
       text: currentValue,
     );
@@ -352,15 +303,21 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
           'Edit $title',
-          style: TextStyle(fontSize: _getFontSize(context, 16)),
+          style: TextStyle(
+            fontSize: _getFontSize(context, 18),
+            fontWeight: FontWeight.bold,
+          ),
         ),
         content: TextField(
           controller: controller,
           decoration: InputDecoration(
             labelText: title,
-            border: const OutlineInputBorder(),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+            filled: true,
+            fillColor: Colors.grey[50],
           ),
           style: TextStyle(fontSize: _getFontSize(context, 14)),
         ),
@@ -374,9 +331,17 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
           ),
           ElevatedButton(
             onPressed: () {
-              // Save logic here
+              if (onSave != null) {
+                onSave(controller.text);
+              }
               Navigator.pop(context);
             },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.blue,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
             child: Text(
               'Save',
               style: TextStyle(fontSize: _getFontSize(context, 14)),
@@ -392,26 +357,41 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           title: Text(
             'Set Commission Rate',
-            style: TextStyle(fontSize: _getFontSize(context, 16)),
+            style: TextStyle(
+              fontSize: _getFontSize(context, 18),
+              fontWeight: FontWeight.bold,
+            ),
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                '${_commissionRate.toStringAsFixed(1)}%',
-                style: TextStyle(
-                  fontSize: _getFontSize(context, 24),
-                  fontWeight: FontWeight.bold,
+              Container(
+                padding: EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.blue.withOpacity(0.05),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  '${_commissionRate.toStringAsFixed(1)}%',
+                  style: TextStyle(
+                    fontSize: _getFontSize(context, 28),
+                    fontWeight: FontWeight.bold,
+                    color: Colors.blue,
+                  ),
                 ),
               ),
-              SizedBox(height: _getResponsiveSize(context, 16)),
+              SizedBox(height: _getResponsiveSize(context, 20)),
               Slider(
                 value: _commissionRate,
                 min: 0,
                 max: 30,
                 divisions: 30,
+                activeColor: Colors.blue,
                 onChanged: (value) => setState(() => _commissionRate = value),
               ),
               SizedBox(height: _getResponsiveSize(context, 8)),
@@ -420,11 +400,17 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
                 children: [
                   Text(
                     '0%',
-                    style: TextStyle(fontSize: _getFontSize(context, 12)),
+                    style: TextStyle(
+                      fontSize: _getFontSize(context, 12),
+                      color: Colors.grey,
+                    ),
                   ),
                   Text(
                     '30%',
-                    style: TextStyle(fontSize: _getFontSize(context, 12)),
+                    style: TextStyle(
+                      fontSize: _getFontSize(context, 12),
+                      color: Colors.grey,
+                    ),
                   ),
                 ],
               ),
@@ -443,6 +429,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
                 setState(() {});
                 Navigator.pop(context);
               },
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
               child: Text(
                 'Apply',
                 style: TextStyle(fontSize: _getFontSize(context, 14)),
@@ -458,9 +445,13 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
           'Select Currency',
-          style: TextStyle(fontSize: _getFontSize(context, 16)),
+          style: TextStyle(
+            fontSize: _getFontSize(context, 18),
+            fontWeight: FontWeight.bold,
+          ),
         ),
         content: SizedBox(
           width: double.maxFinite,
@@ -469,13 +460,17 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
             children: ['USD', 'EUR', 'GBP', 'INR', 'CAD', 'AUD']
                 .map(
                   (currency) => ListTile(
+                    leading: Icon(Icons.money, color: Colors.green),
                     title: Text(
                       currency,
                       style: TextStyle(fontSize: _getFontSize(context, 14)),
                     ),
                     trailing: _selectedCurrency == currency
-                        ? Icon(Icons.check, color: Colors.blue)
-                        : null,
+                        ? Icon(Icons.check_circle, color: Colors.green)
+                        : Icon(
+                            Icons.radio_button_unchecked,
+                            color: Colors.grey,
+                          ),
                     onTap: () {
                       setState(() => _selectedCurrency = currency);
                       Navigator.pop(context);
@@ -489,79 +484,26 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
     );
   }
 
-  void _showLanguageDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(
-          'Select Language',
-          style: TextStyle(fontSize: _getFontSize(context, 16)),
-        ),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: ListView(
-            shrinkWrap: true,
-            children:
-                ['English', 'Spanish', 'French', 'German', 'Chinese', 'Arabic']
-                    .map(
-                      (language) => ListTile(
-                        title: Text(
-                          language,
-                          style: TextStyle(fontSize: _getFontSize(context, 14)),
-                        ),
-                        trailing: _selectedLanguage == language
-                            ? Icon(Icons.check, color: Colors.blue)
-                            : null,
-                        onTap: () {
-                          setState(() => _selectedLanguage = language);
-                          Navigator.pop(context);
-                        },
-                      ),
-                    )
-                    .toList(),
-          ),
-        ),
-      ),
-    );
-  }
-
   void _showPasswordDialog(BuildContext context) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
           'Change Password',
-          style: TextStyle(fontSize: _getFontSize(context, 16)),
+          style: TextStyle(
+            fontSize: _getFontSize(context, 18),
+            fontWeight: FontWeight.bold,
+          ),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(
-              obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'Current Password',
-                border: OutlineInputBorder(),
-              ),
-              style: TextStyle(fontSize: _getFontSize(context, 14)),
-            ),
+            _buildPasswordField('Current Password', Icons.lock),
             SizedBox(height: _getResponsiveSize(context, 12)),
-            TextField(
-              obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'New Password',
-                border: OutlineInputBorder(),
-              ),
-              style: TextStyle(fontSize: _getFontSize(context, 14)),
-            ),
+            _buildPasswordField('New Password', Icons.lock_outline),
             SizedBox(height: _getResponsiveSize(context, 12)),
-            TextField(
-              obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'Confirm New Password',
-                border: OutlineInputBorder(),
-              ),
-              style: TextStyle(fontSize: _getFontSize(context, 14)),
-            ),
+            _buildPasswordField('Confirm New Password', Icons.lock_reset),
           ],
         ),
         actions: [
@@ -574,6 +516,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(context),
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
             child: Text(
               'Update',
               style: TextStyle(fontSize: _getFontSize(context, 14)),
@@ -584,121 +527,36 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
     );
   }
 
-  void _show2FADialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(
-          'Two-Factor Authentication',
-          style: TextStyle(fontSize: _getFontSize(context, 16)),
-        ),
-        content: Text(
-          'Enable two-factor authentication for enhanced security?',
-          style: TextStyle(fontSize: _getFontSize(context, 14)),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(
-              'Cancel',
-              style: TextStyle(fontSize: _getFontSize(context, 14)),
-            ),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(
-              'Enable',
-              style: TextStyle(fontSize: _getFontSize(context, 14)),
-            ),
-          ),
-        ],
+  Widget _buildPasswordField(String label, IconData icon) {
+    return TextField(
+      obscureText: true,
+      decoration: InputDecoration(
+        labelText: label,
+        prefixIcon: Icon(icon, color: Colors.grey),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+        filled: true,
+        fillColor: Colors.grey[50],
       ),
-    );
-  }
-
-  void _showTimeoutDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(
-          'Session Timeout',
-          style: TextStyle(fontSize: _getFontSize(context, 16)),
-        ),
-        content: Text(
-          'Set automatic logout after period of inactivity',
-          style: TextStyle(fontSize: _getFontSize(context, 14)),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(
-              'Cancel',
-              style: TextStyle(fontSize: _getFontSize(context, 14)),
-            ),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(
-              'Set',
-              style: TextStyle(fontSize: _getFontSize(context, 14)),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _clearCache(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(
-          'Clear Cache',
-          style: TextStyle(fontSize: _getFontSize(context, 16)),
-        ),
-        content: Text(
-          'Are you sure you want to clear all cached data?',
-          style: TextStyle(fontSize: _getFontSize(context, 14)),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(
-              'Cancel',
-              style: TextStyle(fontSize: _getFontSize(context, 14)),
-            ),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              // Clear cache logic
-              Navigator.pop(context);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    'Cache cleared successfully',
-                    style: TextStyle(fontSize: _getFontSize(context, 14)),
-                  ),
-                ),
-              );
-            },
-            child: Text(
-              'Clear',
-              style: TextStyle(fontSize: _getFontSize(context, 14)),
-            ),
-          ),
-        ],
-      ),
+      style: TextStyle(fontSize: _getFontSize(context, 14)),
     );
   }
 
   void _saveSettings(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          'Settings saved successfully',
-          style: TextStyle(fontSize: _getFontSize(context, 14)),
+        content: Row(
+          children: [
+            Icon(Icons.check_circle, color: Colors.white),
+            SizedBox(width: 8),
+            Text(
+              'Settings saved successfully!',
+              style: TextStyle(fontSize: _getFontSize(context, 14)),
+            ),
+          ],
         ),
         backgroundColor: Colors.green,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     );
   }

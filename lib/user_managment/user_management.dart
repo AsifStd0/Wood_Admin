@@ -1,4 +1,4 @@
-import 'package:admin_wood_service/admin_model.dart';
+import 'package:admin_wood_service/model/admin_model.dart';
 import 'package:flutter/material.dart';
 
 class UserManagementScreen extends StatefulWidget {
